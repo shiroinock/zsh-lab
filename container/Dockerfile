@@ -1,4 +1,4 @@
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS build
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS build
 RUN apk add --no-cache build-base ncurses-dev zsh vim
 WORKDIR /src
 COPY VERSION .
@@ -6,7 +6,7 @@ COPY src ./src
 RUN cc -O2 -Wall -Wextra -Wno-misleading-indentation -DZSHLAB_CONTAINER_BUILD -DZSHLAB_VERSION=\"$(cat VERSION)\" src/app.c -lncursesw -lutil -o /zsh-lab \
  && cc -O2 -Wno-unused-function -DZSHLAB_CONTAINER_BUILD src/tests.c -lncursesw -lutil -o /test-native
 
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS runtime
 RUN apk add --no-cache zsh vim ncurses-terminfo-base \
  && adduser -D -u 1000 learner \
  && mkdir -p /work /state && chown learner:learner /work /state
